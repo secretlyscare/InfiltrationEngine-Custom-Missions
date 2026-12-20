@@ -1464,6 +1464,7 @@ return {
 		MissingToolTitle = {AttributeType.STRING, ""},
 		Item = {AttributeType.STRING, ""},
 		SetMetaTags = {AttributeType.STRING, nil},
+		OmniDir = {AttributeType.BOOL, false},
 	},
 	ItemDropPoint = {
 		DepositedVariable = {AttributeType.STATE_VALUE, ""},
