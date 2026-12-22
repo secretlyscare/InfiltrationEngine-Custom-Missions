@@ -231,6 +231,7 @@ function module:AddProp(basePart)
 	end
 	if basePart:GetAttribute("DesktopBackground") and basePart.Name:find("Monitor") then
 		local bg = model.Screen.Display.Background:: ImageLabel
+		model.Screen.Display.Enabled = true
 		model.Screen.Display.Overlay.BackgroundTransparency = 1
 		bg.Image = basePart:GetAttribute("DesktopBackground")
 		bg.ImageTransparency = basePart:GetAttribute("DesktopTransparency") or 0
