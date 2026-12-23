@@ -18,6 +18,7 @@ local RefreshAttributes = {
 	"AltPropModel",
 	"DoubleDoor", "DifficultDrill", "DifficultLock", "NoKick", "HighSecurityMaglock",
 	"DesktopBackground", "DesktopTransparency",
+	"LightLevel",
 }
 
 local module = {}
@@ -236,7 +237,11 @@ function module:AddProp(basePart)
 		bg.Image = basePart:GetAttribute("DesktopBackground")
 		bg.ImageTransparency = basePart:GetAttribute("DesktopTransparency") or 0
 	end
-	
+	if basePart:GetAttribute("LightLevel") and basePart:GetAttribute("LightLevel") > 1 and not noPropModel then
+		for i=1, basePart:GetAttribute("LightLevel")-1 do
+			model:FindFirstChild(`Light{i}`).Transparency = 1
+		end
+	end
 	Prop[basePart] = {
 		Model = model,
 		Events = {
